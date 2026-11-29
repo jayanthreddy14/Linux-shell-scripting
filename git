@@ -1,0 +1,211 @@
+Here are some commonly asked Git interview questions ranging from beginner to advanced levels:
+
+Beginner Level
+1. What is Git?
+
+Answer: Git is a distributed version control system used to track changes in source code, collaborate with teams, and manage project versions efficiently.
+
+2. What is the difference between Git and GitHub?
+
+Answer:
+
+Git: Version control tool installed locally.
+GitHub: Cloud platform that hosts Git repositories and provides collaboration features.
+
+3. What is a repository in Git?
+
+Answer: A repository (repo) is a storage location that contains project files, history, branches, and commits.
+
+4. What is the difference between git pull and git fetch?
+
+Answer:
+
+git fetch: Downloads changes from remote without merging.
+git pull: Downloads and merges changes into the current branch.
+
+
+5. What are the three states of files in Git?
+
+Answer:
+
+Modified
+Staged
+Committed
+
+
+6. What is the purpose of git add?
+
+Answer: It moves changes to the staging area before committing.
+
+git add file.txt
+git add .
+
+7. What is a commit?
+
+Answer: A commit is a snapshot of changes in the repository along with a commit message.
+
+git commit -m "Added login feature"
+
+Intermediate Level
+8. What is a branch in Git?
+
+Answer: A branch is an independent line of development that allows developers to work on features without affecting the main codebase.
+
+9. How do you create and switch to a new branch?
+git checkout -b feature-branch
+
+
+or
+
+git switch -c feature-branch
+
+10. What is a merge conflict?
+
+Answer: A merge conflict occurs when Git cannot automatically merge changes because the same part of a file was modified in different branches.
+
+11. What is the difference between merge and rebase?
+
+Git Merge combines changes from one branch into another and keeps the complete history. It creates a merge commit.
+
+Git Rebase takes my branch commits and reapplies them on top of the latest target branch. This creates a cleaner and linear history
+
+Both Merge and Rebase are used to bring changes from one branch into another. In most cases, the final code produced is the same. The main difference is that Merge preserves the original branch history and creates a merge commit, while Rebase rewrites the commit history and creates a cleaner linear history without a merge commit.
+
+
+12. What is Git Stash?
+
+Answer: Git stash temporarily saves uncommitted changes so you can work on something else.
+
+git stash
+git stash pop
+
+13. How do you view commit history?
+git log
+
+
+Compact view:
+
+git log --oneline
+
+14. What is HEAD in Git?
+
+Answer: HEAD is a pointer that references the current commit or branch you are working on.
+
+15. What is .gitignore?
+
+Answer: A file that specifies intentionally untracked files that Git should ignore.
+
+Example:
+
+node_modules/
+*.log
+.env
+
+Advanced Level
+16. What is the difference between git reset and git revert?
+
+git reset
+
+Removes commits from history.
+Can be dangerous on shared branches.
+git reset --hard HEAD~1
+
+
+git revert
+
+Creates a new commit that undoes previous changes.
+Safe for shared repositories.
+git revert <commit-id>
+
+17. Explain different types of Git reset.
+Soft Reset
+
+Keeps changes staged.
+
+git reset --soft HEAD~1
+
+Mixed Reset (Default)
+
+Keeps changes unstaged.
+
+git reset HEAD~1
+
+Hard Reset
+
+Removes changes completely.
+
+git reset --hard HEAD~1
+
+18. What is Cherry-Pick?
+
+Used to apply a specific commit from one branch to another.
+
+git cherry-pick <commit-id>
+
+19. What is Git Reflog?
+
+Tracks updates to HEAD and branches.
+
+git reflog
+
+
+Useful for recovering lost commits.
+
+20. How can you undo the last commit without losing changes?
+git reset --soft HEAD~1
+
+
+22. Explain the Git workflow.
+
+Typical workflow:
+
+Working Directory
+       ↓
+Staging Area (git add)
+       ↓
+Local Repository (git commit)
+       ↓
+Remote Repository (git push)
+
+23. How do you delete a branch?
+
+Local:
+
+git branch -d branch_name
+
+
+Remote:
+
+git push origin --delete branch_name
+
+24. What is a detached HEAD state?
+
+It occurs when HEAD points directly to a commit instead of a branch.
+
+Example:
+
+git checkout <commit-id>
+
+25. How do you resolve merge conflicts?
+Open conflicted files.
+Remove conflict markers:
+<<<<<<< HEAD
+Current changes
+=======
+Incoming changes
+>>>>>>> branch
+
+Keep desired code.
+Stage and commit.
+git add .
+git commit
+
+26.When would you use Git Bisect?
+
+Answer:
+
+"I use Git Bisect when an application suddenly starts failing and I need to identify which commit introduced the issue. It efficiently finds the problematic commit using binary search."
+
+27.Which Strategy Have You Used?
+
+"I have primarily worked with Feature Branch Workflow. Developers create separate feature branches from the main branch, raise pull requests for review, and merge changes after approval. For production issues, we create hotfix branches from the main branch. This approach provides isolation, code review, and better collaboration."
